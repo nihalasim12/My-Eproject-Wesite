@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us - Richfield Chairs</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --primary-color: rgb(163, 66, 6);
+        --secondary-color: rgb(251, 146, 0);
+        --bg-light: #f4f7f6;
+        --text-dark: #1c1c1c;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background-color: var(--bg-light);
+        color: var(--text-dark);
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      .brand {
+        font-family: "Playfair Display", serif;
+      }
+
+      .navbar {
+        background-color: rgb(163, 66, 6);
+        padding: 15px 0;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .navbar-brand {
+        font-family: "Gill Sans", "Gill Sans MT", Calibri, sans-serif;
+        font-size: 28px;
+        font-weight: bold;
+        color: white !important;
+      }
+
+      .nav-link {
+        color: white !important;
+        font-size: 16px;
+        margin: 0 10px;
+        transition: 0.3s;
+      }
+
+      .nav-link:hover {
+        color: var(--secondary-color) !important;
+      }
+
+      .navbar-logo-img {
+        height: 60px;
+        border: 3px solid rgba(255, 255, 255, 0.2);
+        border-radius: 5px;
+      }
+      .dropdown-menu {
+        border: none;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+      .dropdown-item:hover {
+        background-color: var(--primary-color);
+        color: white;
+      }
+
+      /* --- HEADER --- */
+      .page-header {
+        background-color: rgb(108, 63, 27);
+        color: white;
+        padding: 60px 0;
+        text-align: center;
+      }
+
+      /* --- CONTACT SECTION --- */
+      .contact-wrapper {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        margin: 50px auto;
+      }
+
+      .contact-info-box {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 40px;
+        height: 100%;
+      }
+
+      .contact-info-box h3 {
+        border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+      }
+      .contact-info-box p,
+      .contact-info-box a {
+        color: rgba(255, 255, 255, 0.9);
+        text-decoration: none;
+        font-size: 1.1rem;
+      }
+      .contact-info-box i {
+        width: 30px;
+        color: var(--secondary-color);
+      }
+
+      .form-box {
+        padding: 40px;
+      }
+
+      /* Styling the form inputs nicely */
+      .form-control {
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        background-color: #f8f9fa;
+      }
+
+      .form-control:focus {
+        border-color: var(--secondary-color);
+        box-shadow: 0 0 0 0.2rem rgba(251, 146, 0, 0.25);
+      }
+
+      .btn-submit {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        width: 100%;
+        transition: 0.3s;
+      }
+
+      .btn-submit:hover {
+        background-color: var(--secondary-color);
+      }
+
+      /* --- MAP --- */
+      .map-container {
+        height: 400px;
+        width: 100%;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Footer */
+      .footer {
+        background-color: rgb(163, 66, 6);
+        color: white;
+        padding: 2rem 0;
+        font-size: 14px;
+        line-height: 1.6;
+        width: 100vw;
+      }
+
+      .footer-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+
+      .footer-col {
+        flex: 1;
+        margin: 1rem;
+      }
+
+      .footer-col h4 {
+        margin-bottom: 1rem;
+        border-bottom: 3px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .footer-col ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .footer-col ul li {
+        margin-bottom: 0.5rem;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .footer-col ul li a {
+        color: white;
+        text-decoration: none;
+      }
+
+      .footer-col ul li a:hover {
+        text-decoration: underline;
+      }
+
+      .social-links {
+        width: 100%;
+        color: white;
+        margin-right: 1rem;
+        text-decoration: none;
+        display: flex;
+        gap: 10px;
+        justify-items: space-around;
+      }
+
+      .newsletter-form input {
+        padding: 0.5rem;
+        border: none;
+        border-radius: 4px;
+        margin-right: 0.5rem;
+      }
+
+      .newsletter-form button {
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 4px;
+        margin-top: 1rem;
+        background: #3498db;
+        color: white;
+        cursor: pointer;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        margin-top: 2rem;
+        font-size: 0.9rem;
+        color: #bbb;
+        border-top: 3px solid rgba(255, 255, 255, 0.2);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Navbar section -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="#">RICHFIELD CHAIRS</a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Products</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="./products/school.html"
+                    >School Items</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./products/office.html"
+                    >Office Items</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./products/home.html"
+                    >Home Items</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="feedback.html">Feedback</a>
+            </li>
+          </ul>
+          <img
+            src="./images/Screenshot 2026-01-11 201915.jpg"
+            alt="Logo"
+            class="navbar-logo-img ms-3 d-none d-lg-block"
+          />
+        </div>
+      </div>
+    </nav>
+
+    <!-- ----------End---------- -->
+
+    <header class="page-header">
+      <div class="container">
+        <h1 class="display-5 fw-bold">Have a Question?</h1>
+        <p class="lead mb-0">Reaching out to us is easy. We're here to help.</p>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="contact-wrapper">
+        <div class="row g-0">
+          <div class="col-lg-7">
+            <div class="form-box">
+              <h2 class="mb-4 text-dark">Send us a Message</h2>
+              <p class="text-muted mb-4">
+                Whether you have a question about our services, need assistance,
+                or just want to say hello, fill out the form below.
+              </p>
+
+              <form action="https://api.web3forms.com/submit" method="POST">
+                <input
+                  type="hidden"
+                  name="access_key"
+                  value="4a8a4ab2-f1aa-4144-9205-8ea4451da6be"
+                />
+
+                <div class="mb-3">
+                  <label class="form-label fw-bold">Your Name</label>
+                  <input
+                    type="text"
+                    name="name"
+                    class="form-control"
+                    placeholder="Aptech"
+                    required
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label fw-bold">Email Address</label>
+                  <input
+                    type="email"
+                    name="email"
+                    class="form-control"
+                    placeholder="Aptech@example.com"
+                    required
+                  />
+                </div>
+
+                <div class="mb-4">
+                  <label class="form-label fw-bold">Message</label>
+                  <textarea
+                    name="message"
+                    class="form-control"
+                    rows="5"
+                    placeholder="How can we help you?"
+                    required
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Send Message</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="contact-info-box">
+              <h3>Contact Info</h3>
+
+              <div class="mt-4 mb-4">
+                <div class="d-flex mb-3">
+                  <i class="fa fa-map-marker"></i>
+                  <p>
+                    APWA Complex, 1st Floor,<br />Agha Khan 3 Rd, Garden
+                    East,<br />Saddar Town, Karachi, 74400
+                  </p>
+                </div>
+                <div class="d-flex mb-3">
+                  <i class="fa fa-phone"></i>
+                  <p>+92 300 0000000</p>
+                </div>
+                <div class="d-flex mb-3">
+                  <i class="fa fa-envelope"></i>
+                  <p>richfieldChairs2508b@gmail.com</p>
+                </div>
+              </div>
+
+              <h3>Business Hours</h3>
+              <div class="mt-4">
+                <p class="mb-1">
+                  <strong>Mon - Fri:</strong> 9:00 AM - 6:00 PM
+                </p>
+                <p class="mb-1">
+                  <strong>Saturday:</strong> 10:00 AM - 4:00 PM
+                </p>
+                <p class="mb-1"><strong>Sunday:</strong> Closed</p>
+              </div>
+
+              <h3 class="mt-5">Follow Us</h3>
+              <div class="social-links mt-3">
+                <i class="fa-brands fa-facebook"></i>
+                <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-twitter"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-12">
+          <h3 class="mb-3">Find Us Here</h3>
+          <div class="map-container">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3619.967568582046!2d67.0232233!3d24.8649383!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33e6b1566c46f%3A0x65318f4eb62c7aa8!2sGarden%20East%20Saddar%20Town%2C%20Karachi%2C%20Karachi%20City%2C%20Sindh%2C%20Pakistan!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s"
+              width="100%"
+              height="100%"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-container">
+          <div class="footer-col">
+            <h3>Richfield Chairs</h3>
+            <p>
+              Premium seating solutions for every requirement. From ergonomic
+              office setups to cozy home living and specialized kids' furniture.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Shop Collections</h4>
+            <ul>
+              <li><a href="./products/office.html">Office & Executive</a></li>
+            <li><a href="./products/home.html">Home & Dining</a></li>
+            <li><a href="./products/school.html">Kids & School</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Customer Care</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="feedback.html">Feedback</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Stay Seated</h4>
+            <p>Join our mailing list.</p>
+            <form action="https://api.web3forms.com/submit" method="POST">
+              <input
+                type="hidden"
+                name="access_key"
+                value="4a8a4ab2-f1aa-4144-9205-8ea4451da6be"
+              />
+              <label class="form-label fw-bold">Email Address</label>
+              <input
+                type="email"
+                name="email"
+                class="form-control"
+                placeholder="Aptech@example.com"
+                required
+              />
+              <button type="submit" class="btn-submit">join</button>
+            </form>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Richfield Chairs. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

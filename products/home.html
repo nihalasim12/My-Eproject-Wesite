@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Collection - Richfield Chairs</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: rgb(163, 66, 6);
+            --secondary-color: rgb(251, 146, 0);
+            --bg-beige: #F4F2EE;
+            --text-dark: #1C1C1C;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: #f9f9f9;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .brand {
+            font-family: 'Playfair Display', serif;
+        }
+
+       
+        .navbar {
+            background-color: var(--primary-color);
+            padding: 15px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-family: "Gill Sans", "Gill Sans MT", Calibri, sans-serif;
+            font-size: 28px;
+            font-weight: bold;
+            color: white !important;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-size: 16px;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color) !important;
+        }
+
+        .dropdown-menu { border: none; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .dropdown-item:hover { background-color: var(--primary-color); color: white; }
+
+        
+        .carousel-item {
+            height: 80vh; 
+            min-height: 400px;
+            background-color: #000;
+        }
+        
+        .carousel-item img {
+            object-fit: cover;
+            height: 100%;
+            width: 100%;
+            opacity: 0.75; 
+        }
+
+        .hero-caption {
+            background: rgba(0,0,0,0.5);
+            padding: 30px;
+            border-left: 5px solid var(--secondary-color);
+            backdrop-filter: blur(5px);
+        }
+
+        
+        .section-padding { padding: 60px 0; }
+        
+        .product-card {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .product-img-box {
+            width: 100%;
+            height: 300px;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 0; 
+        }
+
+        .product-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img-box img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+
+        .price {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .btn-add {
+            background-color: #111;
+            color: white;
+            padding: 10px 25px;
+            text-decoration: none;
+            border-radius: 0;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            display: inline-block;
+            border: none;
+            width: 100%;
+        }
+
+        .btn-add:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        
+        .feature-section {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 80px 0;
+            position: relative;
+        }
+        
+        .feature-text {
+            border-left: 1px solid rgba(255,255,255,0.3);
+            padding-left: 40px;
+        }
+
+
+        .footer {
+        background-color: rgb(163, 66, 6);
+        color: white;
+        padding: 2rem 0;
+        font-size: 14px;
+        line-height: 1.6;
+        width: 100vw;
+      }
+
+      .footer-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+
+      .footer-col {
+        flex: 1;
+        margin: 1rem;
+      }
+
+      .footer-col h4 {
+        margin-bottom: 1rem;
+        border-bottom: 3px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .footer-col ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .footer-col ul li {
+        margin-bottom: 0.5rem;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .footer-col ul li a {
+        color: white;
+        text-decoration: none;
+      }
+
+      .footer-col ul li a:hover {
+        text-decoration: underline;
+      }
+
+      .social-links {
+        width: 100%;
+        color: white;
+        margin-right: 1rem;
+        text-decoration: none;
+        display: flex;
+        gap: 10px;
+        justify-items: space-around;
+      }
+
+      .newsletter-form input {
+        padding: 0.5rem;
+        border: none;
+        border-radius: 4px;
+        margin-right: 0.5rem;
+      }
+
+      .newsletter-form button {
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 4px;
+        margin-top: 1rem;
+        background: #3498db;
+        color: white;
+        cursor: pointer;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        margin-top: 2rem;
+        font-size: 0.9rem;
+        color: #bbb;
+        border-top: 3px solid rgba(255, 255, 255, 0.2);
+      }
+
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">RICHFIELD CHAIRS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../about.html">About</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">Products</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="./school.html">School Items</a></li>
+                            <li><a class="dropdown-item" href="./office.html">Office Items</a></li>
+                            <li><a class="dropdown-item active" href="./home.html" style="background-color: var(--primary-color); color: white;">Home Items</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="../contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../feedback.html">Feedback</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div id="homeCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="2"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=1920&auto=format&fit=crop" alt="Cozy Living Room">
+                <div class="carousel-caption d-none d-md-block text-start">
+                    <div class="hero-caption">
+                        <h1 class="display-4 fw-bold">Modern Comfort</h1>
+                        <p class="lead">Transform your living space into a sanctuary of relaxation.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1617104551722-3b2d51366400?q=80&w=1920&auto=format&fit=crop" alt="Elegant Dining">
+                <div class="carousel-caption d-none d-md-block text-start">
+                    <div class="hero-caption">
+                        <h1 class="display-4 fw-bold">Dine in Style</h1>
+                        <p class="lead">Elegant seating that brings the whole family together.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=1920&auto=format&fit=crop" alt="Reading Corner">
+                <div class="carousel-caption d-none d-md-block text-start">
+                    <div class="hero-caption">
+                        <h1 class="display-4 fw-bold">Your Cozy Corner</h1>
+                        <p class="lead">Accent chairs designed for your morning coffee and favorite book.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2>Lounge & Accent</h2>
+                <p class="text-muted">Statement pieces that define your living room.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-6">
+                    <div class="product-card">
+                        <div class="product-img-box">
+                            <img src="../images/oslo.jpg" alt="The Oslo Chair">
+                        </div>
+                        <div class="product-info">
+                            <h3>The Oslo</h3>
+                            <span class="price">$349</span>
+                            <p class="text-muted small">Minimalist mid-century design with velvet finish.</p>
+                            <button class="btn-add">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-6">
+                    <div class="product-card">
+                        <div class="product-img-box">
+                            <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?q=80&w=500&auto=format&fit=crop" alt="The Haven Chair">
+                        </div>
+                        <div class="product-info">
+                            <h3>The Haven</h3>
+                            <span class="price">$420</span>
+                            <p class="text-muted small">Deep-seated armchair for ultimate relaxation.</p>
+                            <button class="btn-add">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="feature-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h2 style="font-size: 2.5rem; border-bottom: 2px solid var(--secondary-color); display: inline-block; padding-bottom: 10px;">The Family Table</h2>
+                </div>
+                <div class="col-lg-8">
+                    <div class="feature-text">
+                        <p class="lead mb-3">Best for: Dining rooms, breakfast nooks, and open-concept living spaces.</p>
+                        <p style="opacity: 0.9;">
+                            The Richfield Dining Collection believes that the best conversations happen at the dinner table.
+                            We construct our chairs to withstand the hustle of daily family life while maintaining an 
+                            aesthetic of refined elegance. From spill-resistant fabrics to solid oak legs, every detail is 
+                            crafted to age beautifully in your home.
+                        </p>
+                        <ul class="list-unstyled mt-3" style="font-size: 0.9rem;">
+                            <li><i class="fa fa-check me-2" style="color: var(--secondary-color);"></i> Stain-resistant performance fabrics</li>
+                            <li><i class="fa fa-check me-2" style="color: var(--secondary-color);"></i> Sustainable solid wood construction</li>
+                            <li><i class="fa fa-check me-2" style="color: var(--secondary-color);"></i> Ergonomically curved backrests</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2>Dining Essentials</h2>
+                <p class="text-muted">Comfortable seating for every meal.</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-6">
+                    <div class="product-card">
+                        <div class="product-img-box">
+                            <img src="https://images.unsplash.com/photo-1506898667547-42e22a46e125?q=80&w=500&auto=format&fit=crop" alt="The Bistro Chair">
+                        </div>
+                        <div class="product-info">
+                            <h3>The Bistro</h3>
+                            <span class="price">$120</span>
+                            <p class="text-muted small">Classic wooden design with a modern twist.</p>
+                            <button class="btn-add">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-6">
+                    <div class="product-card">
+                        <div class="product-img-box">
+                            <img src="../images/manor.jpg" alt="The Manor Chair">
+                        </div>
+                        <div class="product-info">
+                            <h3>The Manor</h3>
+                            <span class="price">$180</span>
+                            <p class="text-muted small">Fully upholstered dining chair in grey linen.</p>
+                            <button class="btn-add">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-col">
+          <h3>Richfield Chairs</h3>
+          <p>
+            Premium seating solutions for every requirement. From ergonomic
+            office setups to cozy home living and specialized kids' furniture.
+          </p>
+          <div class="social-links">
+            <i class="fa fa-facebook"></i>
+            <i class="fa fa-instagram"></i>
+            <i class="fa fa-linkedin"></i>
+            <i class="fa fa-twitter"></i>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Shop Collections</h4>
+          <ul>
+            <li><a href="../products/office.html">Office & Executive</a></li>
+            <li><a href="../products/home.html">Home & Dining</a></li>
+            <li><a href="../products/school.html">Kids & School</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href=..products/#">Product</a></li>
+            <li><a href="../contact.html">Contact Us</a></li>
+            <li><a href="../feedback.html">feedback</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Stay Seated</h4>
+          <p>Join our mailing list for ergonomic tips.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Your email" />
+            <button type="submit" style="background-color: rgb(163, 66, 6);">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Richfield Chairs. All Rights Reserved.</p>
+      </div>
+    </footer>
+    <!-- footer -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
